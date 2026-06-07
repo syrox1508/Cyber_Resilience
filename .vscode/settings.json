@@ -1,0 +1,44 @@
+{
+    // Editor - Einstellungen
+
+    // Zeilemumbruch aktivieren
+    "editor.wordWrap": "on",
+
+    // Dateien nicht im VS-Code Datei-Explorer anzeigen lassen
+    "files.exclude": {
+        "**/*.pytxcode" : true,
+        "**/*.toc" : true,
+        "**/*.xdv" : true,
+        "**/*.gz" : true,
+        "**/*.fdb_latexmk" : true,
+        "**/*.out" : true,
+        "**/*.aux" : true,
+        "**/*.fls" : true,
+        "**/main.log" : true,
+        "**/.git": true,
+        "**/.svn": true,
+        "**/.hg": true,
+        "**/CVS": true,
+        "**/.DS_Store": true,
+        "**/Thumbs.db": true,
+        "**/*.lof": true,
+        "**/*.lot" : true,
+        "**/*.bbl" : true,
+        "**/*.bcf" : true,
+        "**/*.run.xml" : true,
+        "**/*.tdo" : true,
+        "**/*.blg" : true,
+        "**/*indent.log" : true,
+        "**/*.lol" : true,
+    },
+
+
+    // LaTex - Workshop
+    "latex-workshop.synctex.afterBuild.enabled":true,
+
+    // autoamtische Formatierung
+    "latex-workshop.formatting.latex": "latexindent",
+
+    // \hbox Warnungen deaktivierem
+    "latex-workshop.message.badbox.show": "none",
+}

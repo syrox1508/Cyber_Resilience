@@ -1,0 +1,61 @@
+
+
+\section{Beispieltext}
+\subsection{Unterkapitel eins}
+Hallo. Ich bin ein kleiner Blindtext. Und zwar schon so lange ich denken kann. Es war nicht leicht zu verstehen, was es bedeutet, ein blinder Text zu sein: Man ergibt keinen Sinn. Wirklich keinen Sinn. Man wird zusammenhangslos eingeschoben und rumgedreht – und oftmals gar nicht erst gelesen. Aber bin ich allein deshalb ein schlechterer Text als andere? Na gut, ich werde nie in den Bestsellerlisten stehen. Aber andere Texte schaffen das auch nicht. Und darum stört es mich nicht besonders blind zu sein. Und sollten Sie diese Zeilen noch immer lesen, so habe ich als kleiner Blindtext etwas geschafft, wovon all die richtigen und wichtigen Texte meist nur träumen \parencite[vgl.][S.~111]{Musterautor2024}
+
+\subsection{Unterkapitel zwei}
+Hallo. Ich bin ein kleiner Blindtext. Und zwar schon so lange ich denken kann. Es war nicht leicht zu verstehen, was es bedeutet, ein blinder Text zu sein: Man ergibt keinen Sinn. Wirklich keinen Sinn. Man wird zusammenhangslos eingeschoben und rumgedreht – und oftmals gar nicht erst gelesen. Aber bin ich allein deshalb ein schlechterer Text als andere? Na gut, ich werde nie in den Bestsellerlisten stehen. Aber andere Texte schaffen das auch nicht. Und darum stört es mich nicht besonders blind zu sein. Und sollten Sie diese Zeilen noch immer lesen, so habe ich als kleiner Blindtext etwas geschafft, wovon all die richtigen und wichtigen Texte meist nur träumen \parencite[vgl.][S.~111]{saracino_emerging_2023}.
+
+Hallo. Ich bin ein kleiner Blindtext. Und zwar schon so lange ich denken kann. Es war nicht leicht zu verstehen, was es bedeutet, ein blinder Text zu sein: Man ergibt keinen Sinn. Wirklich keinen Sinn. Man wird zusammenhangslos eingeschoben und rumgedreht – und oftmals gar nicht erst gelesen. Aber bin ich allein deshalb ein schlechterer Text als andere? Na gut, ich werde nie in den Bestsellerlisten stehen. Aber andere Texte schaffen das auch nicht. Und darum stört es mich nicht besonders blind zu sein. Und sollten Sie diese Zeilen noch immer lesen, so habe ich als kleiner Blindtext etwas geschafft, wovon all die richtigen und wichtigen Texte meist nur träumen.
+
+Hallo. Ich bin ein kleiner Blindtext. Und zwar schon so lange ich denken kann. Es war nicht leicht zu verstehen, was es bedeutet, ein blinder Text zu sein: Man ergibt keinen Sinn. Wirklich keinen Sinn. Man wird zusammenhangslos eingeschoben und rumgedreht – und oftmals gar nicht erst gelesen. Aber bin ich allein deshalb ein schlechterer Text als andere? Na gut, ich werde nie in den Bestsellerlisten stehen. Aber andere Texte schaffen das auch nicht. Und darum stört es mich nicht besonders blind zu sein. Und sollten Sie diese Zeilen noch immer lesen, so habe ich als kleiner Blindtext etwas geschafft, wovon all die richtigen und wichtigen Texte meist nur träumen.
+
+\section{Abkürzungen}
+Hier wird eine Abkürzung wie \ac{API}, \ac{HTTPS} oder noch einmal \ac{API} verwendet.
+
+\section{Bilder}
+Hier wird ein Bild eingebunden.
+\begin{figure}[h]  % Die [h]-Option positioniert das Bild am aktuellen Ort
+    \centering
+    \includegraphics[width=0.6\textwidth]{bilder/logo-dbu.png}  % Bildbreite auf 60% des Textbereichs
+    \caption{Beispielbild}
+    \label{fig:beispielbild}
+\end{figure}
+
+\section{Direkte Zitate}
+Zitate, welche im vergleich zum normalen Text eingerückt sind.
+\begin{quote}
+„Edge Computing ist bedarfsnahes, serviceorientiertes Anbieten und Nutzen von verteilten Systemen zur Verarbeitung von Daten außerhalb einer Cloud und räumlich nah am Bedarf.“ \parencite{bundesamt_fur_sicherheit_in_der_informationstechnik_edge_2025}
+\end{quote}
+
+\section{Quellcode}
+\begin{lstlisting}[language=Python, caption={Python-Codebeispiel}]
+def factorial(n):
+    if n == 0:
+        return 1
+    else:
+        return n * factorial(n-1)
+
+print(factorial(5))  # Ausgabe: 120
+\end{lstlisting}
+% Alternativ: Quellcode über Datei einbinden z.B.
+%\lstinputlisting[label={provider.tf}, caption=provider.tf]{terraform-cdn-config/provider.tf}
+
+\section{Tabelle mit Tabularx}
+Tabularx ermöglicht autoamtische Zeilenumbrüche in einer Tabelle.
+
+\begin{table}[h!]  % Hier definieren wir eine Tabelle
+    \centering
+    \begin{tabularx}{\textwidth}{|X|X|X|}
+        \hline
+        \textbf{Spalte 1} & \textbf{Spalte 2} \\
+        \hline
+        Eintrag 1 & Eintrag 2 \\
+        \hline
+        Eintrag 4 & Hallo. Ich bin ein kleiner Blindtext. Und zwar schon so lange ich denken kann. Es war nicht leicht zu verstehen, was es bedeutet, ein blinder Text zu sein: Man ergibt keinen Sinn. \\
+        \hline
+    \end{tabularx}
+    \caption{Dies ist eine Beispiel-Tabelle mit einer Beschreibung.}  % Beschreibung hinzufügen
+    \label{tab:beispeiltabelle}
+\end{table}

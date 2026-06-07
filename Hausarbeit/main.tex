@@ -1,0 +1,185 @@
+\documentclass[a4paper, 12pt, parskip=half, listof=totoc, index=totoc, listof=entryprefix]{scrartcl}
+
+% Paket für deutsche Spracheinstellungen (Umlaute, Trennungen usw.)
+\usepackage[ngerman]{babel}
+
+% Paket für Eingabe von Umlauten
+\usepackage[utf8]{inputenc}
+
+% Paket für Schriftarten und Typografie
+\usepackage[T1]{fontenc}
+
+% Paket für bessere Matheumgebung
+\usepackage{amsmath, amssymb}
+
+% Paket für Grafiken und Abbildungen
+\usepackage{graphicx}
+
+% Paket für Tabellen und erweiterte Tabellenfunktionen
+\usepackage{array}
+
+% Paket für Farben (z.B. farbige Links)
+\usepackage{color}
+
+% Paket für Hyperlinks im Dokument
+%\usepackage[colorlinks=true, linkcolor=blue, urlcolor=blue, citecolor=blue]{hyperref}
+\usepackage{hyperref}
+
+% Paket für flexible Formatierung und Seitenlayout
+\usepackage{geometry}
+\geometry{a4paper, left=2.5cm, right=3cm, top=2.5cm, bottom=2.0cm}
+
+\usepackage{msc}
+
+% Anpassung der vertikalen Position der Fußzeile
+\setlength{\footskip}{40pt}  % Der Abstand vom unteren Seitenrand
+
+% Paket für Helvetica als Standardschrift
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}  % Setzt die Standardschriftart auf eine serifenlose Schrift, ähnlich Arial (Helvetica)
+
+% Zeilenabstand
+\usepackage[onehalfspacing]{setspace}
+\setstretch{1.4}
+
+% Absatzabstände nach Überschriften kontrollieren
+\RedeclareSectionCommand[
+  beforeskip=0em,         % Abstand vor der Überschrift
+  afterskip=0.01em,         % Abstand nach der Überschrift, anpassbar
+]{section}
+
+
+\RedeclareSectionCommand[
+  beforeskip=0em,         % Abstand vor der Überschrift
+  afterskip=0.01em           % Abstand nach der Überschrift für subsections
+]{subsection}
+
+\RedeclareSectionCommand[
+  beforeskip=0em,
+  afterskip=0.01em  % Minimaler Abstand
+]{subsubsection}
+
+% Literatur
+\usepackage[style=apa, backend=biber,doi=false,url=true]{biblatex}
+\addbibresource{literatur.bib}
+\usepackage{csquotes} % empfohlen, bei babel mir biblatex
+\DeclareFieldFormat{apacase}{#1} % Damit werden Nomen im Titel im Literaturverzeichnis wie im deutschen groß geschrieben (ansonsten standardmäßg englische Schreibweise = klein)
+
+% Notizen
+%\usepackage{todonotes} % Zum Deaktivieren \usepackage[disable]{todonotes}
+\usepackage[]{todonotes}
+\setlength {\marginparwidth }{2cm}
+
+% Abkürzungen
+\usepackage{acronym}
+
+% Kompatkte Aufzählungen (compactitem)
+\usepackage{paralist}
+
+
+% Quellcode
+\usepackage{listings}
+\usepackage{scrhack} % Für neuere scrartcl Versionen nötig
+\usepackage{xcolor}
+
+% Farben für den Code definieren
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+% Einstellungen für die Code-Umgebung
+\lstset{
+    backgroundcolor=\color{backcolour},   % Hintergrundfarbe
+    commentstyle=\color{codegreen},       % Kommentarfarbe
+    keywordstyle=\color{codepurple},      % Schlüsselwortfarbe
+    numberstyle=\tiny\color{codegray},    % Zeilennummernfarbe
+    stringstyle=\color{codepurple},       % Zeichenkettenfarbe
+    basicstyle=\ttfamily\footnotesize,    % Grundschriftart
+    breakatwhitespace=false,              % Zeilenumbruch bei Leerzeichen
+    breaklines=true,                      % Zeilenumbruch
+    captionpos=b,                         % Platzierung der Beschriftung (b=unten)
+    keepspaces=true,                      % Leerzeichen beibehalten
+    numbers=left,                         % Zeilennummern links
+    numbersep=5pt,                        % Abstand der Zeilennummern
+    showspaces=false,                     % Leerzeichen anzeigen
+    showstringspaces=false,               % Leerzeichen in Zeichenketten anzeigen
+    showtabs=false,                       % Tabs anzeigen
+    tabsize=3                             % Tabulatorgröße
+}
+
+\lstdefinelanguage{JavaScript}{
+  morekeywords=[1]{break, continue, delete, else, for, function, if, in,
+    new, return, this, typeof, var, void, while, with},
+  % Literals, primitive types, and reference types.
+  morekeywords=[2]{false, null, true, boolean, number, undefined,
+    Array, Boolean, Date, Math, Number, String, Object},
+  % Built-ins.
+  morekeywords=[3]{eval, parseInt, parseFloat, escape, unescape},
+  sensitive,
+  morecomment=[s]{/*}{*/},
+  morecomment=[l]//,
+  morecomment=[s]{/**}{*/}, % JavaDoc style comments
+  morestring=[b]',
+  morestring=[b]"
+}[keywords, comments, strings]
+
+\renewcommand{\lstlistingname}{Quellcode}
+\renewcommand{\lstlistlistingname}{Quellcodeverzeichnis}
+
+% Longtable für Tabbellenumgebungen
+\usepackage{tabularx}
+
+% Wichtig für Zeilenumbrueche bei Links im Literaturverzeichnis
+\usepackage{hyperref}
+\apptocmd{\UrlBreaks}{\do\f\do\m}{}{}
+\setcounter{biburllcpenalty}{9000}% Kleinbuchstaben
+\setcounter{biburlucpenalty}{9000}% Großbuchstaben
+
+\begin{document}
+%\listoftodos
+
+% Titelseite
+\include{inhalt/01-Titelseite}
+
+% Vorwort
+\include{inhalt/03-Vorwort}
+
+% Inhaltsverzeichnis
+\pagenumbering{Roman} %römische Seitennummerieurng Verzeichnisse
+\tableofcontents
+\clearpage
+
+% Abbildungsverzeichnis
+\listoffigures
+\clearpage
+
+% Tabellenverzeichnis
+%\listoftables
+%\clearpage
+
+% Quellcodeverzeichnis
+\lstlistoflistings
+\clearpage
+
+% Abkürzungsverzeichnis
+\include{inhalt/05-Abkuerzungsverzeichnis}
+
+
+
+
+
+
+
+\pagenumbering{arabic} %arabische Seitennummerieurng
+\include{inhalt/10-Einleitung}
+%\include{inhalt/99-example}
+
+% Literaturverzeichnis
+\printbibliography[heading=bibintoc, title={Literaturverzeichnis}] % Aufname des Literaturverzeichnisses ins Inhaltsverzeichnis + Anpassung des Titels
+
+% Anhang
+%\include{inhalt/100-Anhang}
+
+
+\end{document}
